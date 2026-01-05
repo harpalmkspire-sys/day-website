@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 💖</title>
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:Segoe UI,sans-serif;}
+body {background:linear-gradient(120deg,#ffd1dc,#fff1f7); text-align:center; padding:20px; overflow-x:hidden;}
+
+/* Banner / Toran */
+.toran{position:relative; width:100%; height:100px; margin-bottom:20px; display:flex; justify-content:center; align-items:center;}
+.toran img{height:100px; object-fit:contain;}
+
+/* Main Banner & Buttons */
+.banner{background:#e75480; color:white; padding:15px; font-size:1.5em; border-radius:15px; margin-bottom:20px;}
+h1{color:#e75480; margin-bottom:15px;}
+.btn{background:#e75480; color:white; border:none; padding:15px 25px; border-radius:30px; font-size:1.1em; cursor:pointer; margin:15px;}
+
+/* Message */
+.message{display:none; background:rgba(255,255,255,0.85); padding:25px; border-radius:20px; max-width:800px; margin:20px auto;}
+
+/* Paragraph Styling */
+.loveText{margin:20px auto; font-size:1.2em; line-height:1.6; color:#c2185b; max-width:700px;}
+
+/* Gallery with frames */
+.gallery{display:none; margin-top:30px;}
+.photos{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:15px;}
+.photo-frame{position:relative; width:150px; height:150px; border:4px solid #e75480; border-radius:15px; overflow:hidden; background:white; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+.photo-frame img{width:100%; height:100%; object-fit:cover; cursor:pointer; border-radius:10px;}
+
+/* Decorations inside photos */
+.decoration{position:absolute; font-size:18px; pointer-events:none; user-select:none; animation:floatDeco 4s linear infinite;}
+
+/* Floating words/hearts/sparkles */
+.floatItem{position:fixed; font-size:1.6em; z-index:9999; pointer-events:none; user-select:none;}
+.sparkle{position:fixed; width:6px; height:6px; background:gold; border-radius:50%; z-index:9999;}
+
+/* Floating animation for decorations */
+@keyframes floatDeco {
+  0% {transform: translateY(0px);}
+  50% {transform: translateY(-10px);}
+  100% {transform: translateY(0px);}
+}
+</style>
+</head>
+<body>
+
+<!-- Toran Banner -->
+<div class="toran">
+  <img src="https://i.postimg.cc/X7k6p9K9/toran.png" alt="Birthday Toran Banner">
+</div>
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="banner">🎀 Happy Birthday My Beautiful Girl 🎀</div>
+<h1>🎂 Happy Birthday My Love 💖</h1>
+
+<button class="btn" onclick="showMessage()">💕 Hey baby girl, click here 💕</button>
+
+<div class="message" id="loveMessage">
+  <div class="loveText">
+    Happy Birthday my baby love 🐣💙<br>
+    You are my calm, my smile, my safe place.<br>
+    Every moment with you feels gentle and warm,<br>
+    like waves touching the shore 🌊<br>
+    I wish you endless happiness, peace,<br>
+    and love today and always ✨
+  </div>
+  <button class="btn" onclick="memoryMagic(this)">💞 Want to see our memories 💞</button>
+</div>
+
+<div class="gallery" id="gallery">
+  <div class="photos">
+    <div class="photo-frame"><img src="https://lh3.googleusercontent.com/d/1nOXpGD9oeaYZupmK5e0UHt-ig2c9PxVJ"></div>
+    <div class="photo-frame"><img src="https://lh3.googleusercontent.com/d/16sVaEKCiAFzBPMb__ESFCsHTOaFjc999"></div>
+    <div class="photo-frame"><img src="https://lh3.googleusercontent.com/d/1yUTG3UORErvgTEbYQLZTy0ZcSomHDAS_"></div>
+    <div class="photo-frame"><img src="https://lh3.googleusercontent.com/d/1-AhFIjaEQ8hzaHfM_IhhwqY4HvsJjE0j"></div>
+    <div class="photo-frame"><img src="https://lh3.googleusercontent.com/d/1J-i7TYHndStVyCRhXTe0hDLIGqUPtdBH"></div>
+    <div class="photo-frame"><img src="https://lh3.googleusercontent.com/d/1BQjNfzIWXaJURtffRWB4U6Wp6PxMcTrv"></div>
+    <div class="photo-frame"><img src="https://lh3.googleusercontent.com/d/1bTiuL0weEDgtiL5MlCNwzgo2BbWJpafa"></div>
+    <div class="photo-frame"><img src="https://lh3.googleusercontent.com/d/1ggcU9JIsiQr1nFTkFclibmkya564wPk5"></div>
+    <div class="photo-frame"><img src="https://lh3.googleusercontent.com/d/1jGsU_puHoOfjxVkogQljEzjh0xUgD7RW"></div>
+    <div class="photo-frame"><img src="https://lh3.googleusercontent.com/d/1_cacYuqPqaT_G5DEZaWhEu0X2BUY9CSY"></div>
+  </div>
+</div>
+
+<script>
+function showMessage(){document.getElementById("loveMessage").style.display="block";}
+function showGallery(){document.getElementById("gallery").style.display="block";}
+
+/* Words and decorations */
+const words=["Cutuu 🥰","Beautiful 💖","Princess 👑","Baby Girl 🎀","Honeybae 🍯","Strawberry 🍓","My Love 💘"];
+const decorations=["🦋","🍬","🍦","💖","🌸","🍭","🌹"];
+
+/* Floating words/hearts/sparkles */
+function createFloating(x,y,text,type="word"){
+  const el=document.createElement(type==="word" || type==="heart" ? "div":"div");
+  el.className=(type==="word"||type==="heart")?"floatItem "+type:"sparkle";
+  if(text) el.innerText=text;
+  el.style.left=x+"px";
+  el.style.top=y+"px";
+  if(type==="word") el.style.color=`hsl(${Math.random()*360},70%,55%)`;
+  document.body.appendChild(el);
+
+  const angle=Math.random()*2*Math.PI;
+  const distance=50+Math.random()*80;
+  const dx=Math.cos(angle)*distance;
+  const dy=Math.sin(angle)*distance;
+
+  let start=null;
+  function animate(timestamp){
+    if(!start) start=timestamp;
+    const progress=(timestamp-start)/2000;
+    el.style.transform=`translate(${dx*progress}px,${dy*progress - progress*100}px) scale(${1+0.3*progress})`;
+    el.style.opacity=1-progress;
+    if(progress<1) requestAnimationFrame(animate);
+    else el.remove();
+  }
+  requestAnimationFrame(animate);
+}
+
+/* Continuous floating for photos with decorations */
+function continuousFloatingPhoto(photoFrame){
+  const rect=photoFrame.getBoundingClientRect();
+  const x=rect.left+rect.width/2;
+  const y=rect.top+rect.height/2;
+  if(navigator.vibrate) navigator.vibrate(20);
+
+  return setInterval(()=>{
+    createFloating(x,y,words[Math.floor(Math.random()*words.length)],"word");
+    createFloating(x,y,"💖","heart");
+    createFloating(x,y,null,"sparkle");
+
+    // Decorations inside frame continuously
+    const deco=document.createElement("div");
+    deco.className="decoration";
+    deco.innerText=decorations[Math.floor(Math.random()*decorations.length)];
+    deco.style.left=Math.random()*rect.width+"px";
+    deco.style.top=Math.random()*rect.height+"px";
+    deco.style.fontSize=(14+Math.random()*12)+"px";
+    photoFrame.appendChild(deco);
+    setTimeout(()=>deco.remove(),4000);
+  },300);
+}
+
+/* Continuous floating for button */
+function continuousFloatingButton(btn){
+  const rect=btn.getBoundingClientRect();
+  const x=rect.left+rect.width/2;
+  const y=rect.top+rect.height/2;
+  if(navigator.vibrate) navigator.vibrate(30);
+  return setInterval(()=>{
+    createFloating(x,y,words[Math.floor(Math.random()*words.length)],"word");
+    createFloating(x,y,"💖","heart");
+    createFloating(x,y,null,"sparkle");
+  },250);
+}
+
+/* Photo click effect */
+document.querySelectorAll(".photo-frame img").forEach(img=>{
+  img.addEventListener("click",()=>{continuousFloatingPhoto(img.parentElement);});
+});
+
+/* Memory button effect */
+function memoryMagic(btn){
+  showGallery();
+  continuousFloatingButton(btn);
+}
+</script>
+</body>
+</html>
